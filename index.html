@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanök — belt</title>
+<link rel="icon" href="design/stub/favicon.png" type="image/png">
+<style>
+  :root {
+    --bg: #434343;
+    --blue: #8CC88C;
+    --grotesk: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    --gap: clamp(18px, 2.1vw, 36px);
+    --seam-extra: 0px;
+    --vv-lift: 0px;
+  }
+  html[data-theme="1"] {
+    --blue: #8A7E59;
+    --bg: hsl(303.8182deg 100% 78.4314%);
+  }
+  html[data-theme="2"] {
+    --blue: #E3F4E8;
+    --bg: linear-gradient(180deg, #A59D90 0%, #02DD67 100%);
+  }
+  html[data-theme="3"] {
+    --blue: #ffffff;
+    --bg: #80a6bc;
+  }
+  html[data-theme="3"] .chrome .site-credits { color: #ffffff; }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: var(--bg) fixed;
+  }
+  body {
+    min-height: 100%;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: var(--blue);
+    font-family: var(--grotesk);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .chrome {
+    --hk: calc(100vw / 1440);
+    --grid-margin: 12px;
+    --grid-gutter: 12px;
+    --col: calc((100vw - 2 * var(--grid-margin) - 11 * var(--grid-gutter)) / 12);
+    --letter-w: calc(6 * var(--col) + 5 * var(--grid-gutter));
+    --letter-left: calc(var(--grid-margin) + 6 * (var(--col) + var(--grid-gutter)));
+    --wordmark-top: calc(6 * var(--hk));
+    position: relative;
+    z-index: 5;
+    flex: none;
+    height: calc(12px + var(--letter-w) * 233 / 702);
+    color: var(--blue);
+    pointer-events: none;
+  }
+  .chrome .crosshair,
+  .chrome .ig-link,
+  .chrome .catalog-entry,
+  .chrome .site-credits,
+  .chrome .soon { pointer-events: auto; }
+  .chrome > * { position: absolute; }
+  .chrome p { margin: 0; }
+  .chrome img { display: block; max-width: none; }
+  .chrome .vanok,
+  .chrome .regular,
+  .chrome .lettering { display: none; }
+  html[data-theme="1"] .chrome .lettering-1,
+  html[data-theme="2"] .chrome .lettering-2,
+  html[data-theme="3"] .chrome .lettering-3 { display: block; }
+  html[data-theme="1"] .chrome .wordmark,
+  html[data-theme="2"] .chrome .wordmark,
+  html[data-theme="3"] .chrome .wordmark { display: none; }
+
+  .chrome .crosshair,
+  .chrome .catalog-entry {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--blue);
+    font: inherit;
+    cursor: pointer;
+  }
+  .chrome .crosshair {
+    z-index: 9;
+    left: calc(11.06 * var(--hk));
+    top: calc(11.23 * var(--hk));
+    width: calc(21.535 * var(--hk));
+    height: calc(21.535 * var(--hk));
+    line-height: 0;
+  }
+  .chrome .crosshair svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .chrome .bio,
+  .chrome .soon {
+    font-size: calc(14 * var(--hk));
+    line-height: normal;
+    white-space: nowrap;
+  }
+  .chrome .bio {
+    left: calc(var(--grid-margin) + var(--col) + var(--grid-gutter));
+    top: calc(12 * var(--hk));
+    line-height: calc(16 * var(--hk));
+  }
+  .chrome .soon {
+    top: calc(12 * var(--hk));
+    right: var(--grid-margin);
+    color: inherit;
+    text-decoration: none;
+  }
+  .chrome .ig-link,
+  .chrome .catalog-entry {
+    z-index: 3;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--blue);
+    font: inherit;
+    line-height: normal;
+    text-decoration-line: underline;
+    text-decoration-thickness: from-font;
+    text-underline-position: from-font;
+    white-space: nowrap;
+    cursor: pointer;
+    top: calc(12 * var(--hk));
+    font-size: calc(14 * var(--hk));
+  }
+  .chrome .ig-link { left: var(--letter-left); }
+  .chrome .catalog-entry {
+    left: calc(var(--grid-margin) + 9 * (var(--col) + var(--grid-gutter)));
+  }
+  .chrome .wordmark {
+    left: var(--letter-left);
+    top: 12px;
+    width: var(--letter-w);
+    height: calc(var(--letter-w) * 233 / 702);
+  }
+  .chrome .lettering-1,
+  .chrome .lettering-2,
+  .chrome .lettering-3 {
+    left: var(--letter-left);
+    width: var(--letter-w);
+  }
+  .chrome .lettering-1 {
+    top: calc(var(--wordmark-top) + 23px);
+    height: calc(var(--letter-w) * 135 / 619);
+  }
+  .chrome .lettering-2 {
+    top: calc(var(--wordmark-top) + 32px);
+    height: calc(var(--letter-w) * 82 / 702);
+  }
+  .chrome .lettering-3 {
+    top: calc(var(--wordmark-top) + 12px);
+    height: calc(var(--letter-w) * 124 / 702);
+  }
+  .chrome .site-credits {
+    z-index: 4;
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    margin: 0;
+    color: var(--blue);
+    font-family: var(--grotesk);
+    font-weight: 400;
+    font-size: calc(14 * var(--hk));
+    line-height: normal;
+    text-decoration: none;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    cursor: pointer;
+    opacity: 0.32;
+  }
+  .chrome .site-credits .credits-name {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    visibility: hidden;
+  }
+  @media (hover: hover) {
+    .chrome .ig-link,
+    .chrome .catalog-entry { transition: opacity 180ms ease; }
+    .chrome .ig-link:hover,
+    .chrome .catalog-entry:hover { opacity: 0.8; }
+    .chrome .site-credits:hover .credits-full { visibility: hidden; }
+    .chrome .site-credits:hover .credits-name { visibility: visible; }
+  }
+  @media (max-width: 440px) {
+    .chrome {
+      --hk: calc(100vw / 375);
+      --wordmark-top: calc(58 * var(--hk) + 24px);
+      height: calc(var(--wordmark-top) + 110 * var(--hk));
+    }
+    .chrome .wordmark,
+    .chrome .catalog-entry,
+    .chrome .site-credits { display: none; }
+    .chrome .vanok,
+    .chrome .regular { display: block; }
+    html[data-theme="1"] .chrome .vanok,
+    html[data-theme="1"] .chrome .regular,
+    html[data-theme="2"] .chrome .vanok,
+    html[data-theme="2"] .chrome .regular,
+    html[data-theme="3"] .chrome .vanok,
+    html[data-theme="3"] .chrome .regular { display: none; }
+    .chrome .crosshair {
+      left: calc(23.231 * var(--hk));
+      top: calc(23.231 * var(--hk));
+    }
+    .chrome .bio {
+      left: calc(194 * var(--hk));
+      top: calc(16 * var(--hk));
+      width: calc(157 * var(--hk));
+      font-size: calc(12 * var(--hk));
+      line-height: calc(14 * var(--hk));
+      white-space: normal;
+    }
+    .chrome .soon {
+      position: fixed;
+      z-index: 6;
+      top: auto;
+      right: calc(24 * var(--hk));
+      bottom: calc(24 * var(--hk) + var(--vv-lift));
+      height: calc(14 * var(--hk));
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      font-size: calc(12 * var(--hk));
+      line-height: calc(14 * var(--hk));
+    }
+    .chrome .ig-link {
+      position: fixed;
+      z-index: 6;
+      left: calc(24 * var(--hk));
+      top: auto;
+      bottom: calc(24 * var(--hk) + var(--vv-lift));
+      height: calc(14 * var(--hk));
+      display: flex;
+      align-items: center;
+      font-size: calc(12 * var(--hk));
+      line-height: calc(14 * var(--hk));
+    }
+    .chrome .vanok {
+      left: calc(24 * var(--hk));
+      top: var(--wordmark-top);
+      width: calc(156.387 * var(--hk));
+      height: calc(108.538 * var(--hk));
+    }
+    .chrome .regular {
+      left: calc(136.341 * var(--hk));
+      top: calc(var(--wordmark-top) + (93.593 - 77) * var(--hk));
+      width: calc(214.658 * var(--hk));
+      height: calc(90.339 * var(--hk));
+    }
+    .chrome .lettering-1,
+    .chrome .lettering-2,
+    .chrome .lettering-3 {
+      left: calc(24 * var(--hk));
+      top: var(--wordmark-top);
+      width: calc(327 * var(--hk));
+    }
+    .chrome .lettering-1 { height: calc(71.32 * var(--hk)); }
+    .chrome .lettering-2 { height: calc(327 * var(--hk) * 82 / 702); }
+    .chrome .lettering-3 { height: calc(327 * var(--hk) * 124 / 702); }
+  }
+
+  /* Слот под хедером. Высота ленты меняется внутри него, картинки считаются от полного слота. */
+  .stage {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+  }
+  .counter {
+    position: relative;
+    flex: none;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #434343;
+    perspective: 1400px;
+    perspective-origin: 50% 18%;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .counter.is-grab { cursor: grabbing; }
+  .counter.is-grab .good { pointer-events: none; }
+
+  .well {
+    position: absolute;
+    inset: 0;
+    transform: rotateX(var(--tilt, 9deg)) scale(var(--tilt-scale, 1.111));
+    transform-origin: 50% 68%;
+  }
+  .rubber {
+    position: absolute;
+    inset: 0;
+    background-color: #434343;
+    background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 14px);
+    background-size: 14px 100%;
+    background-position: var(--belt-offset, 0px) 0;
+  }
+  .rubber::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: url("assets/belt-matte.svg") repeat;
+    background-position: var(--belt-offset, 0px) 0;
+    opacity: .12; mix-blend-mode: soft-light;
+  }
+  .rubber[data-material="matte"], .rubber[data-material="grain"], .rubber[data-material="worn"] { background-image: none; }
+  .rubber[data-material="grain"]::after { background-image: url("assets/belt-grain.svg"); opacity: .32; }
+  .rubber[data-material="fine"] {
+    background-image: repeating-linear-gradient(90deg, #484848 0 1px, #3e3e3e 1px 2px, #434343 2px 5px);
+    background-size: 5px 100%;
+  }
+  .rubber[data-material="worn"]::after { background-image: url("assets/belt-worn.svg"); opacity: .25; }
+  /* Paired light/shadow edges make the original grooves recessed. */
+  .counter.has-depth .rubber[data-material="original"] {
+    background-image: repeating-linear-gradient(90deg,
+      #343434 0px, #393939 1px, #4c4c4c 2px,
+      #454545 3px, #434343 5px, #434343 12px, #3e3e3e 14px);
+  }
+  .counter.has-depth .rubber[data-material="original"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg,
+      rgba(0,0,0,.24) 0%, transparent 20%,
+      rgba(255,255,255,.035) 48%, transparent 76%, rgba(0,0,0,.3) 100%);
+    box-shadow: inset 0 5px 8px rgba(0,0,0,.35), inset 0 -6px 10px rgba(0,0,0,.45);
+  }
+  .material-options { border: 0; padding: 0; margin: 14px 0; }
+  .material-options legend { margin-bottom: 6px; }
+  .material-options label { display: flex; gap: 8px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
+  .material-options input { margin: 2px 0 0; }
+  .material-options small { display: block; margin-top: 2px; color: #555; }
+  .belt-panel { max-height: calc(100dvh - 32px); overflow-y: auto; }
+  .lane {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 9%;
+    bottom: 8%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 52px, #000 calc(100% - 52px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 52px, #000 calc(100% - 52px), transparent 100%);
+  }
+  .track {
+    display: flex;
+    height: 100%;
+    will-change: transform;
+  }
+  .set {
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+    gap: var(--gap);
+    padding-right: calc(var(--gap) + var(--seam-extra));
+    flex: none;
+  }
+  .good {
+    flex: none;
+    height: var(--h);
+    aspect-ratio: var(--ratio);
+    margin: 0;
+    transform: rotate(var(--r));
+    transform-origin: 50% 100%;
+    background: #0c0c0c;
+    box-shadow:
+      0 16px 18px rgba(0, 0, 0, 0.42),
+      0 2px 0 rgba(0, 0, 0, 0.55);
+  }
+  .good img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+  .taxonomy-control {
+    position: absolute;
+    z-index: 8;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    max-width: calc(100% - 24px);
+    padding: 5px;
+    color: #d7d7d7;
+    background: rgba(28,28,28,.76);
+    border: 1px solid rgba(140,200,140,.55);
+    font-size: 11px;
+    backdrop-filter: blur(8px);
+  }
+  .taxonomy-title { padding: 0 6px; white-space: nowrap; color: #a9aaa5; }
+  .taxonomy-control button {
+    padding: 5px 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .taxonomy-control button[aria-pressed="true"] { border-color: var(--blue); color: var(--blue); }
+  .good .project-tag {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    bottom: 0;
+    max-width: 100%;
+    padding: 5px 7px 4px;
+    color: #e6e6e1;
+    background: rgba(25,25,25,.78);
+    font-size: clamp(9px, .82vw, 12px);
+    line-height: 1;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+  .counter[data-taxonomy="labels"] .good .project-tag { opacity: 1; }
+  .chapter-marker {
+    position: relative;
+    align-self: flex-end;
+    flex: none;
+    width: clamp(112px, 15vw, 220px);
+    height: 34%;
+    min-height: 92px;
+    margin: 0 2px 1px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 5px;
+    padding: 0 10px 8px;
+    border-left: 1px solid rgba(140,200,140,.9);
+    color: #d7d7d7;
+    font-size: clamp(10px, 1.05vw, 14px);
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: .035em;
+  }
+  .chapter-marker small { color: #969892; font-size: 9px; letter-spacing: .08em; }
+  .counter[data-taxonomy="groups"] .chapter-marker { display: flex; }
+  .active-project {
+    position: absolute;
+    z-index: 6;
+    left: 50%;
+    top: 12px;
+    transform: translateX(-50%);
+    display: none;
+    align-items: baseline;
+    gap: 9px;
+    padding: 8px 12px;
+    color: #d7d7d7;
+    background: rgba(28,28,28,.8);
+    border: 1px solid rgba(140,200,140,.55);
+    font-size: 12px;
+    white-space: nowrap;
+    pointer-events: none;
+    backdrop-filter: blur(8px);
+  }
+  .active-project small { color: #969892; font-size: 10px; }
+  .counter[data-taxonomy="focus"] .active-project { display: flex; }
+  .counter[data-taxonomy="focus"] .good .project-tag { opacity: 0; }
+  .lip {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 8px;
+    z-index: 4;
+    pointer-events: none;
+    background: #666;
+    border-top: 1px solid #888;
+    border-bottom: 1px solid #333;
+  }
+  .lip.top { top: 0; }
+  .lip.bottom { bottom: 0; }
+  .shade {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    box-shadow: inset 0 28px 36px rgba(0,0,0,0.28), inset 0 -22px 28px rgba(0,0,0,0.34);
+  }
+
+  @media (max-width: 440px) {
+    .lane { top: 8%; bottom: 14%; }
+    .lip { height: 5px; }
+    .taxonomy-control { top: 8px; left: 8px; gap: 2px; padding: 3px; }
+    .taxonomy-title { display: none; }
+    .taxonomy-control button { padding: 5px 6px; font-size: 10px; }
+    .active-project { top: auto; bottom: 20%; max-width: calc(100% - 24px); overflow: hidden; }
+    .chapter-marker { width: 96px; min-height: 72px; padding: 0 6px 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .track { will-change: auto; }
+  }
+
+  .counter.is-flat { perspective: none; }
+  .counter.is-flat .well { transform: none; }
+
+  .belt-panel {
+    position: fixed;
+    z-index: 40;
+    right: 16px;
+    bottom: 16px;
+    width: min(260px, calc(100vw - 32px));
+    padding: 12px 14px 14px;
+    background: #d7d7d7;
+    color: var(--blue);
+    border: 1px solid var(--blue);
+    font-family: var(--grotesk);
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  .belt-panel[hidden] { display: none; }
+  .belt-panel h2 {
+    margin: 0;
+    padding-right: 52px;
+    font-size: 14px;
+    font-weight: 400;
+  }
+  .belt-panel .hint { margin: 4px 0 0; }
+  .belt-panel .close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    border: 0;
+    background: transparent;
+    color: var(--blue);
+    font: inherit;
+    cursor: pointer;
+    padding: 2px 4px;
+  }
+  .belt-panel label.check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .belt-panel label.row { display: block; margin-top: 12px; }
+  .belt-panel label.row span { display: flex; justify-content: space-between; gap: 8px; }
+  .belt-panel b { font-weight: 400; }
+  .belt-panel input { accent-color: var(--blue); }
+  .belt-panel input[type="range"] {
+    display: block;
+    width: 100%;
+    margin: 4px 0 0;
+  }
+  .belt-panel .copy-json {
+    width: 100%; margin-top: 14px; padding: 8px;
+    border: 1px solid currentColor; background: #434343;
+    color: #8CC88C; font: inherit; cursor: pointer;
+  }
+  .belt-panel .json-fallback { width: 100%; height: 160px; margin-top: 8px; font: 11px/1.4 monospace; }
+
+  /* Case narrative is laid over the belt, keeping titles on one common baseline. */
+  .story-layer { position: fixed; inset: 0; z-index: 4; pointer-events: none; --title-top: clamp(190px, 36vh, 420px); }
+  .story-scene { position: absolute; inset: 0; overflow: hidden; }
+  .story-scene[hidden] { display: none; }
+  .story-title { position: absolute; top: var(--title-top); left: 0; margin: 0; width: 50%; padding-right: 20px; font: 400 clamp(12px, 1.05vw, 18px)/1.3 var(--grotesk); color: var(--blue); text-decoration: underline; text-underline-offset: 3px; will-change: transform; }
+  .story-title small { display: block; margin-bottom: 5px; font-size: 10px; text-decoration: none; opacity: .65; }
+  .story-card { position: absolute; left: 0; bottom: 24px; margin: 0; height: calc((100% - var(--title-top) - 78px) * var(--card-height)); max-width: 68vw; width: max-content; box-shadow: 0 5px 9px #0005, 0 1px 2px #0008; will-change: transform; }
+  .story-card img { display: block; height: 100%; width: auto; max-width: 68vw; object-fit: contain; pointer-events: none; }
+  .story-placeholder { width: min(36vw, 470px); padding: 24px; display: flex; flex-direction: column; justify-content: space-between; background: #343834; border: 1px solid #8cc88c55; color: var(--blue); font: 24px/1.1 var(--grotesk); }
+  .story-placeholder small { font-size: 11px; opacity: .65; }
+  .belt-panel select { width: 100%; margin-top: 5px; padding: 6px; background: #434343; color: #8cc88c; border: 1px solid #888; font: inherit; }
+  @media (max-width: 600px) {
+    .story-layer { --title-top: clamp(200px, 34vh, 300px); }
+    .story-title { width: 88%; font-size: 12px; }
+    .story-card { bottom: 28px; max-width: 82vw; }
+    .story-card img { max-width: 82vw; }
+    .story-placeholder { width: 65vw; font-size: 20px; }
+  }
+  .strip-preview { position: absolute; inset: 0; pointer-events: none; }
+  .strip-preview > div { position: absolute !important; bottom: var(--strip-baseline, 0px); left: 0; transform-origin: bottom left; }
+  .strip-preview p { margin: 0; }
+  .strip-preview > div::after { content: ""; flex: 0 0 0; }
+  .strip-preview > div > div { height: 100%; pointer-events: auto; }
+  .strip-preview img { display: block; }
+  .counter.show-case-cursor, .counter.show-case-cursor .strip-preview > div > div { cursor: none; }
+  .case-cursor {
+    position: fixed;
+    top: 0; left: 0; z-index: 39;
+    color: var(--blue);
+    font: 13px/1.15 var(--grotesk);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .strip-preview video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* The alpha video includes empty margins around the jar. */
+  .strip-preview .ventonyl-video {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: auto; height: 128%; aspect-ratio: 1512 / 1368;
+  }
+  .chrome .ig-link { left: auto; right: clamp(125px, 13vw, 210px); }
+  .chrome .catalog-entry { left: auto; right: clamp(66px, 6vw, 96px); }
+  .chrome .soon { text-decoration: underline; }
+  @media (max-width: 700px) {
+    .chrome .ig-link, .chrome .catalog-entry, .chrome .soon { position: absolute; top: 12px; bottom: auto; font-size: 11px; height: auto; }
+  }
+</style>
+</head>
+<body>
+<header class="chrome">
+  <img class="wordmark" src="assets/wordmark-8cc88c.svg" alt="Vanök Regular">
+  <img class="vanok" src="assets/wordmark-vanok-ui-8cc88c.svg" alt="">
+  <img class="regular" src="assets/wordmark-regular-ui-8cc88c.svg" alt="">
+  <img class="lettering lettering-1" src="design/stub/wordmark-8a7e59.svg" alt="">
+  <img class="lettering lettering-2" src="design/stub/wordmark-green.svg" alt="">
+  <img class="lettering lettering-3" src="design/stub/wordmark-star.svg" alt="">
+  <button type="button" class="crosshair" aria-label="Cycle theme">
+    <svg preserveAspectRatio="none" overflow="visible" viewBox="0 0 21.5352 21.5352" fill="none" aria-hidden="true">
+      <path d="M21.1507 10.7676C21.1507 16.502 16.502 21.1507 10.7676 21.1507C5.03321 21.1507 0.384558 16.502 0.384558 10.7676C0.384558 5.03321 5.03321 0.384558 10.7676 0.384558C16.502 0.384558 21.1507 5.03321 21.1507 10.7676Z" stroke-width="0.769115" stroke="currentColor"/>
+      <path d="M15.8609 10.4743C15.8609 13.2853 13.5821 15.564 10.7712 15.564C7.96018 15.564 5.68143 13.2853 5.68143 10.4743C5.68143 7.66331 7.96018 5.38456 10.7712 5.38456C13.5821 5.38456 15.8609 7.66331 15.8609 10.4743Z" stroke-width="0.769115" stroke="currentColor"/>
+      <path d="M10.8646 0.769115L10.8646 20.7661" stroke-width="0.769115" stroke="currentColor"/>
+      <path d="M0.769115 10.3846L20.7661 10.3846" stroke-width="0.769115" stroke="currentColor"/>
+    </svg>
+  </button>
+  <p class="bio">Vanök Regular — a graphic designer and art director based in Belgrad, Serbia</p>
+  <a class="ig-link" href="mailto:vanokregular@gmail.com">vanokregular@gmail.com</a>
+  <a class="catalog-entry" href="https://fovkotov.github.io/vanok/index.html">Index</a>
+  <a class="soon" href="https://fovkotov.github.io/vanok/index.html#/about">About</a>
+  <a class="site-credits" href="https://fovkotov.framer.website" target="_blank" rel="noopener noreferrer"><span class="credits-full">Site Credits</span><span class="credits-name">fovkotov</span></a>
+</header>
+<div class="stage" id="stage">
+<main class="counter" id="counter">
+  <div class="well">
+    <div class="rubber" id="rubber" data-material="original"></div>
+    <div class="lane">
+      <div class="track" id="track" hidden></div>
+    </div>
+  </div>
+  <div class="lip top" aria-hidden="true"></div>
+  <div class="lip bottom" aria-hidden="true"></div>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="active-project" id="active-project" aria-live="polite"><small>СЕЙЧАС</small><span>—</span></div>
+</main>
+</div>
+<aside class="belt-panel" id="belt-panel" hidden aria-label="Лента">
+  <button type="button" class="close">закрыть</button>
+  <h2>Лента</h2>
+  <label class="row" hidden style="display: none"><span>Перейти к кейсу</span><select id="story-case" aria-label="Перейти к кейсу"></select></label>
+  <fieldset class="material-options">
+    <legend>Материал транспортёра</legend>
+    <label><input type="radio" name="belt-material" value="original" checked><span>Исходная лента<small>Редкие канавки, без бликов</small></span></label>
+    <label><input type="radio" name="belt-material" value="matte"><span>Матовая резина<small>Почти гладкая, мелкие поры</small></span></label>
+    <label><input type="radio" name="belt-material" value="grain"><span>Мелкая шагрень<small>Зернистая чёрная резина</small></span></label>
+    <label><input type="radio" name="belt-material" value="fine"><span>Тонкое рифление<small>Частые неглубокие канавки</small></span></label>
+    <label><input type="radio" name="belt-material" value="worn"><span>Потёртая резина<small>Мягкие следы эксплуатации</small></span></label>
+  </fieldset>
+  <label class="check">
+    <input type="checkbox" id="belt-depth" checked>
+    Объём исходной ленты
+  </label>
+  <label class="check">
+    <input type="checkbox" id="belt-perspective" checked>
+    Перспектива
+  </label>
+  <label class="row">
+    <span>Поворот <b id="belt-tilt-val">9°</b></span>
+    <input type="range" id="belt-tilt" min="-45" max="60" step="1" value="9">
+  </label>
+  <label class="row">
+    <span>Высота ленты <b id="belt-height-val">144%</b></span>
+    <input type="range" id="belt-height" min="24" max="200" step="1" value="144">
+  </label>
+  <button type="button" class="copy-json">Копировать JSON</button>
+  <p class="hint" id="copy-status" role="status" aria-live="polite"></p>
+  <textarea class="json-fallback" aria-label="JSON настроек ленты" readonly hidden></textarea>
+  <p class="hint">G — панель · Esc — закрыть</p>
+</aside>
+
+<template id="figma-strip">
+<div style="align-content:stretch;display:flex;gap:324.544px;align-items:flex-start;justify-content:center;position:relative;width:max-content;height:400px" data-node-id="896:12461">
+      <div style="align-content:stretch;display:flex;gap:8.114px;align-items:flex-start;position:relative;flex-shrink:0" data-node-id="896:12462">
+        <div style="height:400px;position:relative;flex-shrink:0;width:304.26px" data-node-id="896:12463" data-name="Thumb 1">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/58846.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:304.26px" data-node-id="896:12464" data-name="Thumb 3">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/e6629.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:304.26px" data-node-id="896:12465" data-name="Thumb 6">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/eceb0.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:304.26px" data-node-id="896:12466" data-name="Thumb 8">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/c023b.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:304.26px" data-node-id="896:12467" data-name="Thumb 13">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/0b34e.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:304.26px" data-node-id="896:12468" data-name="Thumb 16">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/6a8b2.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:720px" data-node-id="896:12469" data-name="Cover">
+          <video src="assets/figma-strip/sub-urban.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Sub Urban"></video>
+        </div>
+        <p style="overflow-wrap:break-word;font-family:Arial,sans-serif;line-height:normal;font-style:normal;position:relative;flex-shrink:0;color:#8cc88c;font-size:25.963px;letter-spacing:-0.5193px;width:519.27px" data-node-id="896:12470">Titles, lettering &amp; posters for Sub Urban</p>
+      </div>
+      <div style="align-content:stretch;display:flex;gap:8.114px;align-items:flex-start;position:relative;flex-shrink:0" data-node-id="896:12471">
+        <div style="height:400px;position:relative;flex-shrink:0;width:507.692px" data-node-id="896:12472" data-name="Thumb 1">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/a7845.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:507.692px" data-node-id="896:12473" data-name="Thumb 3">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/c25eb.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:338.337px" data-node-id="896:12474" data-name="Thumb 7">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/a2d07.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:507.692px" data-node-id="896:12475" data-name="Thumb 8">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/06af3.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:337.525px" data-node-id="896:12476" data-name="Thumb 12">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/d165d.webp" decoding="async" draggable="false">
+        </div>
+        <p style="overflow-wrap:break-word;font-family:Arial,sans-serif;line-height:normal;font-style:normal;position:relative;flex-shrink:0;color:#8cc88c;font-size:25.963px;letter-spacing:-0.5193px;width:519.27px" data-node-id="896:12477">Logo, lettering, covers, font, posters &amp; merch for OOES</p>
+      </div>
+      <div style="align-content:stretch;display:flex;gap:8.114px;align-items:flex-start;position:relative;flex-shrink:0" data-node-id="896:12478">
+        <div style="height:400px;position:relative;flex-shrink:0;width:319.675px" data-node-id="896:12479" data-name="Thumb 1">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/7d173.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:430.02px" data-node-id="896:12480" data-name="Thumb 2">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/744d4.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:417.85px" data-node-id="896:12481" data-name="Thumb 3">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/d1b08.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:417.85px" data-node-id="896:12482" data-name="Thumb 6">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/4723d.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:417.85px" data-node-id="896:12483" data-name="Thumb 7">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/c4fdb.webp" decoding="async" draggable="false">
+        </div>
+        <p style="overflow-wrap:break-word;font-family:Arial,sans-serif;line-height:normal;font-style:normal;position:relative;flex-shrink:0;color:#8cc88c;font-size:25.963px;letter-spacing:-0.5193px;width:519.27px" data-node-id="896:12484">Identity, lettering, font, posters &amp; merch for Feduk</p>
+      </div>
+      <div style="align-content:stretch;display:flex;gap:8.114px;align-items:flex-start;position:relative;flex-shrink:0" data-node-id="896:12485">
+        <div style="height:400px;position:relative;flex-shrink:0;width:411.359px" data-node-id="896:12486" data-name="Thumb 1">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/ba128.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:507.692px" data-node-id="896:12487" data-name="Thumb 5">
+          <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
+            <img alt="" style="position:absolute;height:140.3%;left:-5.49%;max-width:none;top:-24.18%;width:110.54%" src="assets/figma-strip/cc7dd.webp" decoding="async" draggable="false">
+          </div>
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:411.359px" data-node-id="896:12488" data-name="Thumb 2">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/031fc.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:507.692px" data-node-id="896:12489" data-name="Thumb 14">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/1f5a5.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:507.692px" data-node-id="896:12490" data-name="Thumb 16">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/89d6f.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:507.692px" data-node-id="896:12491" data-name="Thumb 13">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/80a5e.webp" decoding="async" draggable="false">
+        </div>
+        <p style="overflow-wrap:break-word;font-family:Arial,sans-serif;line-height:normal;font-style:normal;position:relative;flex-shrink:0;color:#8cc88c;font-size:25.963px;letter-spacing:-0.5193px;width:519.27px" data-node-id="896:12492">
+          Identity for SUPERMETAL
+        </p>
+      </div>
+      <div style="align-content:stretch;display:flex;gap:8.114px;align-items:flex-start;position:relative;flex-shrink:0" data-node-id="896:12493">
+        <div style="height:387.018px;position:relative;flex-shrink:0;width:273.428px" data-node-id="896:12494" data-name="Thumb 2">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/976c1.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:387.018px;position:relative;flex-shrink:0;width:301.014px" data-node-id="896:12495" data-name="Thumb 4">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/d70eb.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:387.018px;position:relative;flex-shrink:0;width:410.548px" data-node-id="896:12496" data-name="Thumb 5">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/a52a2.webp" decoding="async" draggable="false">
+        </div>
+        <div style="position:relative;flex-shrink:0;width:400px;height:400px" data-node-id="896:12497" data-name="IMG_7296">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/888aa.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:387.097px;position:relative;flex-shrink:0;width:491.315px" data-node-id="896:12498" data-name="Thumb 6">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/73a0b.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:387.097px;position:relative;flex-shrink:0;width:491.315px" data-node-id="896:12499" data-name="Thumb 7">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/b9d52.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:370.791px;position:relative;flex-shrink:0;width:858.988px" data-node-id="896:12500" data-name="ZLM5VZ.tif">
+          <img alt="" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%" src="assets/figma-strip/295e2.svg" decoding="async" draggable="false">
+        </div>
+        <div style="height:387.018px;position:relative;flex-shrink:0;width:601.217px" data-node-id="896:12502" data-name="Thumb 11">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/0b2bf.webp" decoding="async" draggable="false">
+        </div>
+        <p style="overflow-wrap:break-word;font-family:Arial,sans-serif;line-height:normal;font-style:normal;position:relative;flex-shrink:0;color:#8cc88c;font-size:25.963px;letter-spacing:-0.5193px;width:519.27px" data-node-id="896:12503">Logo, Font, Lettering, Covers, Vinyl &amp; Artbook for Glukoza’s album HARMONY</p>
+      </div>
+      <div style="align-content:stretch;display:flex;gap:8.114px;align-items:flex-start;position:relative;flex-shrink:0" data-node-id="896:12504">
+        <div style="height:400px;position:relative;flex-shrink:0;width:310.751px" data-node-id="896:12505" data-name="Thumb 9">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/a4fcf.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:507.692px" data-node-id="896:12506" data-name="Thumb 10">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/f172a.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:293.712px" data-node-id="896:12507" data-name="Thumb 13">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/82fcc.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:135.542px;position:relative;flex-shrink:0;width:702.237px" data-node-id="896:12508">
+          <img alt="" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%" src="assets/figma-strip/21b61.svg" decoding="async" draggable="false">
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:333.469px" data-node-id="896:12513" data-name="Thumb 15">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/f2711.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:312.373px" data-node-id="896:12514" data-name="Thumb 16">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/3b878.webp" decoding="async" draggable="false">
+        </div>
+        <p style="overflow-wrap:break-word;font-family:Arial,sans-serif;line-height:normal;font-style:normal;position:relative;flex-shrink:0;color:#8cc88c;font-size:25.963px;letter-spacing:-0.5193px;width:519.27px" data-node-id="896:12515">Art direction &amp; Graphic Design for Karnaval Records</p>
+      </div>
+      <div style="align-content:stretch;display:flex;gap:8.114px;align-items:flex-start;position:relative;flex-shrink:0" data-node-id="896:12516">
+        <div style="height:400px;position:relative;flex-shrink:0;width:507.692px" data-node-id="896:12517" data-name="Thumb 2">
+          <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
+            <img alt="" style="position:absolute;height:47.94%;left:0;max-width:none;top:-0.04%;width:100%" src="assets/figma-strip/75e2a.webp" decoding="async" draggable="false">
+          </div>
+        </div>
+        <div style="height:346.45px;position:relative;flex-shrink:0;width:365.112px" data-node-id="896:12518" data-name="Thumb 9">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/dd51e.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:346.154px;position:relative;flex-shrink:0;width:439.349px" data-node-id="896:12519" data-name="Thumb 10">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/2209c.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:507.692px" data-node-id="896:12520" data-name="Thumb 11">
+          <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
+            <img alt="" style="position:absolute;height:160.21%;left:-13.11%;max-width:none;top:-64.87%;width:126.22%" src="assets/figma-strip/64337.webp" decoding="async" draggable="false">
+          </div>
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:381.339px" data-node-id="896:12521" data-name="Thumb 15">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/aa1ef.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:346.45px;position:relative;flex-shrink:0;width:268.56px" data-node-id="896:12522" data-name="Thumb 16">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/ab846.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:400.811px" data-node-id="896:12523" data-name="Thumb 3">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/2c19f.webp" decoding="async" draggable="false">
+        </div>
+        <p style="overflow-wrap:break-word;font-family:Arial,sans-serif;line-height:normal;font-style:normal;position:relative;flex-shrink:0;color:#8cc88c;font-size:25.963px;letter-spacing:-0.5193px;width:519.27px" data-node-id="896:12524">Logo, Lettering, Art Direction &amp; Clothing for Saluki’s album Beach Rock Hotel</p>
+      </div>
+      <div style="align-content:stretch;display:flex;gap:8.114px;align-items:flex-start;position:relative;flex-shrink:0" data-node-id="896:12525">
+        <div style="height:400px;position:relative;flex-shrink:0;width:306.694px" data-node-id="896:12526" data-name="Thumb 9">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/46eea.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:305.882px" data-node-id="896:12527" data-name="Thumb 11">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/d290b.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:305.882px" data-node-id="896:12528" data-name="Thumb 14">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/5403e.webp" decoding="async" draggable="false">
+        </div>
+        <div style="height:400px;position:relative;flex-shrink:0;width:306.694px" data-node-id="896:12529" data-name="Thumb 16">
+          <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/dfb25.webp" decoding="async" draggable="false">
+        </div>
+        <p style="overflow-wrap:break-word;font-family:Arial,sans-serif;line-height:normal;font-style:normal;position:relative;flex-shrink:0;color:#8cc88c;font-size:25.963px;letter-spacing:-0.5193px;width:519.27px" data-node-id="896:12530">Creative Direction, Art Direction, Design, Education for Kaik </p>
+      </div>
+      <div style="align-content:stretch;display:flex;gap:8.114px;align-items:flex-start;position:relative;flex-shrink:0" data-node-id="896:12531">
+        <div style="align-content:stretch;display:flex;gap:9.736px;align-items:flex-start;position:relative;flex-shrink:0" data-node-id="896:12532">
+          <div style="height:242.126px;position:relative;flex-shrink:0;width:353.046px" data-node-id="896:12533" data-name="Group">
+            <img alt="" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%" src="assets/figma-strip/1dfd2.svg" decoding="async" draggable="false">
+          </div>
+          <div style="background:black;overflow:hidden;position:relative;flex-shrink:0;width:346.154px;height:346.154px" data-node-id="896:12540" data-name="Slide 16:9 - 10">
+            <div style="position:absolute;height:387.26px;left:0;top:-14.06px;width:346.154px" data-node-id="896:12575" data-name="Screenshot 2022-12-15 at 22.30">
+              <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/63dfd.webp" decoding="async" draggable="false">
+            </div>
+            <div style="position:absolute;display:contents;inset:25.47% 9.06% 25.43% 9.01%" data-node-id="896:12576">
+              <div style="position:absolute;display:contents;inset:65.25% 31.58% 25.43% 31.53%" data-node-id="896:12577" data-name="Group">
+                <div style="position:absolute;inset:65.27% 31.58% 25.68% 60.09%" data-node-id="896:12578" data-name="Group">
+                  <img alt="" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%" src="assets/figma-strip/37141.svg" decoding="async" draggable="false">
+                </div>
+                <div style="position:absolute;inset:65.25% 60.12% 25.67% 31.53%" data-node-id="896:12582" data-name="Group">
+                  <img alt="" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%" src="assets/figma-strip/ac1d6.svg" decoding="async" draggable="false">
+                </div>
+                <div style="position:absolute;inset:65.77% 44.82% 25.43% 44.78%" data-node-id="896:12586" data-name="Group">
+                  <img alt="" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%" src="assets/figma-strip/147fd.svg" decoding="async" draggable="false">
+                </div>
+              </div>
+              <div style="position:absolute;inset:25.47% 9.06% 49.21% 9.01%" data-node-id="896:12602" data-name="Group">
+                <img alt="" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%" src="assets/figma-strip/e26f5.svg" decoding="async" draggable="false">
+              </div>
+            </div>
+          </div>
+          <div style="grid-template-columns:max-content;grid-template-rows:max-content;display:inline-grid;line-height:0;place-items:start;position:relative;flex-shrink:0" data-node-id="896:12605" data-name="Group">
+            <div style="grid-column:1;height:68.012px;margin-left:74.32px;margin-top:177.02px;position:relative;grid-row:1;width:534.595px" data-node-id="896:12606" data-name="Group">
+              <img alt="" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%" src="assets/figma-strip/766f9.svg" decoding="async" draggable="false">
+            </div>
+            <div style="grid-column:1;height:167.949px;margin-left:0;margin-top:0;position:relative;grid-row:1;width:701.767px" data-node-id="896:12641" data-name="Group">
+              <img alt="" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%" src="assets/figma-strip/84203.svg" decoding="async" draggable="false">
+            </div>
+          </div>
+          <div style="background:black;overflow:hidden;position:relative;flex-shrink:0;width:293.179px;height:293.179px" data-node-id="896:12649">
+            <div style="position:absolute;height:86.121px;left:171.69px;top:129.75px;width:53.505px" data-node-id="896:12650" data-name="poster_saluki_box_figma-16">
+              <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/75390.webp" decoding="async" draggable="false">
+            </div>
+            <div style="position:absolute;height:48.924px;left:172.8px;top:234.72px;width:53.688px" data-node-id="896:12651" data-name="poster_saluki_box_figma-26">
+              <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/f7f8c.webp" decoding="async" draggable="false">
+            </div>
+            <div style="position:absolute;height:65.049px;left:230.71px;top:224.29px;width:52.406px" data-node-id="896:12652" data-name="poster_saluki_box_figma-14">
+              <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/04b7c.webp" decoding="async" draggable="false">
+            </div>
+            <div style="position:absolute;height:43.244px;left:8.23px;top:230.14px;width:39.029px" data-node-id="896:12653" data-name="poster_saluki_box_figma-25">
+              <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/c770c.webp" decoding="async" draggable="false">
+            </div>
+            <div style="position:absolute;height:61.934px;left:226.47px;top:155.76px;width:56.62px" data-node-id="896:12654" data-name="poster_saluki_box_figma-13">
+              <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/130bc.webp" decoding="async" draggable="false">
+            </div>
+            <div style="position:absolute;height:35.914px;left:65.41px;top:166.93px;width:44.893px" data-node-id="896:12655" data-name="poster_saluki_box_figma-23">
+              <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/a877e.webp" decoding="async" draggable="false">
+            </div>
+            <div style="position:absolute;left:120.73px;width:46.725px;height:46.725px;top:201.01px" data-node-id="896:12656" data-name="poster_saluki_box_figma-28">
+              <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/15b8e.webp" decoding="async" draggable="false">
+            </div>
+            <div style="position:absolute;height:35.181px;left:0.9px;top:182.51px;width:53.688px" data-node-id="896:12657" data-name="poster_saluki_box_figma-24">
+              <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/f3929.webp" decoding="async" draggable="false">
+            </div>
+            <div style="position:absolute;height:49.474px;left:115.98px;top:137.26px;width:52.955px" data-node-id="896:12658" data-name="poster_saluki_box_figma-17">
+              <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/46551.webp" decoding="async" draggable="false">
+            </div>
+            <div style="position:absolute;height:71.279px;left:130.47px;top:60.28px;width:39.579px" data-node-id="896:12659" data-name="poster_saluki_box_figma-18">
+              <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/ff250.webp" decoding="async" draggable="false">
+            </div>
+            <div style="position:absolute;height:50.207px;left:81.91px;top:65.05px;width:42.144px" data-node-id="896:12660" data-name="poster_saluki_box_figma-19">
+              <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/a305a.webp" decoding="async" draggable="false">
+            </div>
+            <div style="position:absolute;height:42.511px;left:176.47px;top:84.11px;width:38.663px" data-node-id="896:12661" data-name="poster_saluki_box_figma-11">
+              <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/3ef82.webp" decoding="async" draggable="false">
+            </div>
+            <div style="position:absolute;height:41.595px;left:51.5px;top:116.54px;width:43.427px" data-node-id="896:12662" data-name="poster_saluki_box_figma-22">
+              <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/a15f8.webp" decoding="async" draggable="false">
+            </div>
+            <div style="position:absolute;height:32.433px;left:102.04px;top:251.22px;width:40.495px" data-node-id="896:12663" data-name="poster_saluki_box_figma-15">
+              <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/de411.webp" decoding="async" draggable="false">
+            </div>
+            <div style="position:absolute;height:39.396px;left:56.64px;top:215.11px;width:50.39px" data-node-id="896:12664" data-name="poster_saluki_box_figma-27">
+              <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/6b0a2.webp" decoding="async" draggable="false">
+            </div>
+            <div style="position:absolute;height:44.16px;left:244.8px;top:71.1px;width:42.144px" data-node-id="896:12665" data-name="poster_saluki_box_figma-09">
+              <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/fc80d.webp" decoding="async" draggable="false">
+            </div>
+            <div style="position:absolute;height:38.846px;left:165.29px;top:13.55px;width:82.09px" data-node-id="896:12666" data-name="poster_saluki_box_figma-07">
+              <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/4b5d5.webp" decoding="async" draggable="false">
+            </div>
+            <div style="position:absolute;height:40.862px;left:2.01px;top:74.39px;width:71.279px" data-node-id="896:12667" data-name="poster_saluki_box_figma-20">
+              <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/eabb3.webp" decoding="async" draggable="false">
+            </div>
+            <div style="position:absolute;height:37.38px;left:227.94px;top:120.75px;width:45.443px" data-node-id="896:12668" data-name="poster_saluki_box_figma-12">
+              <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/7692d.webp" decoding="async" draggable="false">
+            </div>
+            <div style="position:absolute;height:44.893px;left:100.96px;top:10.64px;width:58.819px" data-node-id="896:12669" data-name="poster_saluki_box_figma-06">
+              <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/e2c48.webp" decoding="async" draggable="false">
+            </div>
+            <div style="position:absolute;height:52.772px;left:2.01px;top:4.39px;width:44.893px" data-node-id="896:12670" data-name="poster_saluki_box_figma-04">
+              <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/82241.webp" decoding="async" draggable="false">
+            </div>
+            <div style="position:absolute;height:32.066px;left:191.86px;top:56.8px;width:50.573px" data-node-id="896:12671" data-name="poster_saluki_box_figma-10">
+              <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/01dea.webp" decoding="async" draggable="false">
+            </div>
+            <div style="position:absolute;height:43.427px;left:5.86px;top:126.62px;width:35.548px" data-node-id="896:12672" data-name="poster_saluki_box_figma-21">
+              <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/333d0.webp" decoding="async" draggable="false">
+            </div>
+            <div style="position:absolute;height:61.568px;left:249.19px;top:2.21px;width:43.977px" data-node-id="896:12673" data-name="poster_saluki_box_figm 1">
+              <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/8aa86.webp" decoding="async" draggable="false">
+            </div>
+            <div style="position:absolute;height:51.49px;left:47.26px;top:8.79px;width:42.328px" data-node-id="896:12674" data-name="poster_saluki_box_figma-05">
+              <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/63d09.webp" decoding="async" draggable="false">
+            </div>
+          </div>
+          <div style="height:400px;position:relative;flex-shrink:0;width:258.824px" data-node-id="896:12675" data-name="Слой 19">
+            <video class="ventonyl-video" src="design/board/ventonyl.webm" autoplay muted loop playsinline preload="metadata" aria-label="Ventonyl"></video>
+          </div>
+          <div style="height:400px;position:relative;flex-shrink:0;width:321.298px" data-node-id="896:12676" data-name="Thumb 13">
+            <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/f8ed7.webp" decoding="async" draggable="false">
+          </div>
+          <div style="height:400px;position:relative;flex-shrink:0;width:321.298px" data-node-id="896:12677" data-name="Thumb 14">
+            <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:contain;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/9e9f2.webp" decoding="async" draggable="false">
+          </div>
+          <div style="position:relative;flex-shrink:0;width:400px;height:400px" data-node-id="896:12678" data-name="we">
+            <div aria-hidden style="position:absolute;inset:0;pointer-events:none">
+              <img alt="" style="position:absolute;max-width:none;object-fit:cover;width:100%;height:100%" src="assets/figma-strip/2609d.webp" decoding="async" draggable="false">
+              <div style="position:absolute;background:rgba(0,0,0,0);inset:0"></div>
+            </div>
+          </div>
+        </div>
+        <p style="overflow-wrap:break-word;font-family:Arial,sans-serif;line-height:normal;font-style:normal;position:relative;flex-shrink:0;color:#8cc88c;font-size:25.963px;letter-spacing:-0.5193px;width:519.27px" data-node-id="896:12679">
+          Cover, Merch, Letterings, Vinyl for SALUKI’s Wild Ea$t Album
+        </p>
+      </div>
+      <div style="align-content:stretch;display:flex;gap:8.114px;align-items:flex-start;position:relative;flex-shrink:0" data-node-id="896:12680">
+        <div style="align-content:stretch;display:flex;gap:9.736px;align-items:flex-end;position:relative;flex-shrink:0" data-node-id="896:12681">
+          <div style="position:relative;flex-shrink:0;width:367.546px;height:367.546px" data-node-id="896:12682" data-name="05 мерч 407">
+            <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/f49dd.webp" decoding="async" draggable="false">
+          </div>
+          <div style="height:395.132px;position:relative;flex-shrink:0;width:296.04px" data-node-id="896:12683" data-name="IMG_3309 1">
+            <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/dfbfb.webp" decoding="async" draggable="false">
+          </div>
+          <div style="height:283.164px;position:relative;flex-shrink:0;width:361.055px" data-node-id="896:12684" data-name="euphoria_1_all">
+            <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/89c58.webp" decoding="async" draggable="false">
+          </div>
+          <div style="height:399.391px;position:relative;flex-shrink:0;width:290.467px" data-node-id="896:12685" data-name="euphoria_tour_wip_2_2 1">
+            <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/8a513.webp" decoding="async" draggable="false">
+          </div>
+          <div style="height:292.577px;position:relative;flex-shrink:0;width:218.29px" data-node-id="896:12686" data-name="IMG_3302 1">
+            <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/f80ae.webp" decoding="async" draggable="false">
+          </div>
+          <div style="position:relative;flex-shrink:0;width:400px;height:400px" data-node-id="896:12687" data-name="euphoria_vinyl_a 2">
+            <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/a521a.webp" decoding="async" draggable="false">
+          </div>
+          <div style="height:400px;position:relative;flex-shrink:0;width:281.542px" data-node-id="896:12688" data-name="05 мерч 416">
+            <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-strip/008da.webp" decoding="async" draggable="false">
+          </div>
+        </div>
+        <p style="overflow-wrap:break-word;font-family:Arial,sans-serif;line-height:normal;font-style:normal;position:relative;flex-shrink:0;color:#8cc88c;font-size:25.963px;letter-spacing:-0.5193px;width:519.27px" data-node-id="896:12689">Vinyl, Merch, Tour Posters, Custom Typeface &amp; Lettering for Saluki’s EUPHORIA Album</p>
+      </div>
+    </div>
+</template>
+<script>
+(function () {
+  var themes = ['0', '1', '2', '3'];
+  var root = document.documentElement;
+  document.addEventListener('click', function (event) {
+    var btn = event.target.closest && event.target.closest('.crosshair');
+    if (!btn) return;
+    event.preventDefault();
+    var i = themes.indexOf(root.dataset.theme || '0');
+    if (i < 0) i = -1;
+    root.dataset.theme = themes[(i + 1) % themes.length];
+  });
+})();
+</script>
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var counter = document.getElementById('counter');
+  var beltHeight = document.getElementById('belt-height');
+  var beltHeightVal = document.getElementById('belt-height-val');
+  var beltTilt = document.getElementById('belt-tilt');
+  var beltTiltVal = document.getElementById('belt-tilt-val');
+  var rubber = document.getElementById('rubber');
+  var track = document.getElementById('track');
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var CASES = [
+    {name: 'SALUKI EUPHORIA', title: 'Graphics, typography, font for the album SALUKI EUPHORIA', images: ['poster-15.webp', 'shot-2215.webp', 'poster-09.webp']},
+    {name: 'SALUKI WILD EA$T', title: 'Wild Ea$t album identity for SALUKI', images: ['we.webp', 'shot-2230.webp', 'photo-1121.webp']},
+    {name: 'KAIK', title: 'Creative direction, art direction, design for Kaik — playground for graphic designers', images: ['kaik-photo.webp', 'kaik-1.webp', 'kaik-2.webp', 'kaik-3.webp']},
+    {name: 'KARNAVAL RECORDS', title: '2 years of collaboration in art direction and print design for Karnaval Records', images: []},
+    {name: 'GLUKOZA', title: 'Identity, font, cover for Glukoza', images: ['glu-poster.webp', 'glu-artbook.webp', 'glu-0115.webp', 'glu-0118.webp']},
+    {name: 'SUPERMETAL', title: 'Identity for creative agency SUPERMETAL', images: []},
+    {name: 'FEDUK', title: 'Font, posters and graphics for top tier Russian artist — Feduk', images: ['feduk-12.webp', 'feduk-shirt.webp', 'feduk-04.webp', 'feduk-09.webp']},
+    {name: 'SUB URBAN', title: 'Titles and graphics for Sub Urban', images: ['sub-08.webp', 'sub-06.webp', 'sub-04.webp', 'sub-02.webp']},
+    {name: 'LA POTTER', title: 'Design for La Potter', images: []},
+    {name: 'SAUD', title: 'Design for Saud', images: []}
+  ];
+  var layer = document.createElement('div');
+  layer.className = 'story-layer';
+  layer.hidden = true;
+  layer.setAttribute('aria-label', 'Portfolio cases');
+  document.body.appendChild(layer);
+  var scenes = [];
+  var total = 0;
+  CASES.forEach(function (item, caseIndex) {
+    var scene = document.createElement('section');
+    scene.className = 'story-scene';
+    scene.setAttribute('aria-label', item.title);
+    var title = document.createElement('h2');
+    title.className = 'story-title';
+    var number = document.createElement('small');
+    number.textContent = String(caseIndex + 1).padStart(2, '0') + ' / 10';
+    title.appendChild(number);
+    title.appendChild(document.createTextNode(item.title));
+    scene.appendChild(title);
+    var cards = [];
+    var images = item.images.length ? item.images : [null, null, null];
+    images.slice(0, 20).forEach(function (file, index) {
+      var card = document.createElement('figure');
+      card.className = 'story-card';
+      card.style.setProperty('--card-height', [1, .72, .48, .84][index % 4]);
+      card.style.zIndex = index + 1;
+      if (file) {
+        var img = document.createElement('img');
+        img.loading = 'lazy';
+        img.src = 'design/board/' + file;
+        img.alt = item.name + ' — ' + (index + 1);
+        img.draggable = false;
+        img.addEventListener('load', paint);
+        card.appendChild(img);
+      } else {
+        card.classList.add('story-placeholder');
+        var label = document.createElement('span');
+        label.textContent = item.name;
+        var note = document.createElement('small');
+        note.textContent = 'Место для материала ' + (index + 1) + ' / 3';
+        card.append(label, note);
+      }
+      scene.appendChild(card);
+      cards.push(card);
+    });
+    layer.appendChild(scene);
+    var duration = 1.1 + cards.length * .68 + 1.35;
+    scenes.push({el: scene, title: title, cards: cards, start: total, duration: duration});
+    total += duration - .75;
+  });
+  total += .75;
+  var strip = document.createElement('div');
+  strip.className = 'strip-preview';
+  var stripTemplate = document.getElementById('figma-strip');
+  strip.appendChild(stripTemplate.content.cloneNode(true));
+  var duplicate = strip.firstElementChild.cloneNode(true);
+  duplicate.setAttribute('aria-hidden', 'true');
+  strip.appendChild(duplicate);
+  rubber.parentNode.appendChild(strip);
+  var stripVideos = Array.from(strip.querySelectorAll('video'));
+  function playStripVideos() {
+    stripVideos.forEach(function (video) {
+      if (video.paused) video.play().catch(function () {});
+    });
+  }
+  playStripVideos();
+  window.addEventListener('pointerdown', playStripVideos, { once: true });
+  window.addEventListener('keydown', playStripVideos, { once: true });
+  var stripScale = 1.5;
+  var pointerY = null;
+  var pointerX = null;
+  var caseCursor = document.createElement('span');
+  caseCursor.className = 'case-cursor';
+  caseCursor.textContent = 'View case';
+  caseCursor.hidden = true;
+  caseCursor.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(caseCursor);
+
+  function updateCaseCursor() {
+    var hit = pointerX === null ? null : document.elementFromPoint(pointerX, pointerY);
+    var overCase = Boolean(!grab && hit && hit.closest('.strip-preview > div > div'));
+    counter.classList.toggle('show-case-cursor', overCase);
+    caseCursor.hidden = !overCase;
+    if (overCase) {
+      var x = Math.min(pointerX + 12, innerWidth - caseCursor.offsetWidth - 4);
+      var y = Math.min(pointerY + 12, innerHeight - caseCursor.offsetHeight - 4);
+      caseCursor.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+    }
+  }
+  function hideCaseCursor() {
+    pointerX = null;
+    updateCaseCursor();
+  }
+  document.documentElement.addEventListener('pointerleave', hideCaseCursor);
+  window.addEventListener('blur', hideCaseCursor);
+  var stripWidth = strip.firstElementChild.offsetWidth * stripScale;
+  var depthMarkers = [0, 400, 800].map(function (height) {
+    var marker = document.createElement('span');
+    marker.style.cssText = 'position:absolute;left:0;width:0;height:0;bottom:' + height + 'px';
+    strip.appendChild(marker);
+    return marker;
+  });
+
+  function measureProjection() {
+    var screenY = depthMarkers.map(function (marker) {
+      return marker.getBoundingClientRect().top;
+    });
+    var first = screenY[1] - screenY[0];
+    var second = screenY[2] - screenY[0];
+    // Perspective maps distance along the belt to a fractional linear function.
+    var curvature = (2 * first - second) / (2 * (second - first));
+    return { origin: screenY[0], rate: first * (1 + curvature), curvature: curvature };
+  }
+
+  function heightAtY(y, mapping) {
+    var delta = y - mapping.origin;
+    return delta / (mapping.rate - mapping.curvature * delta);
+  }
+
+  function updateStripProjection() {
+    var baseline = heightAtY(innerHeight, measureProjection());
+    strip.style.setProperty('--strip-baseline', (baseline * 400) + 'px');
+  }
+
+  window.addEventListener('pointermove', function (event) {
+    if (event.pointerType !== 'mouse') return;
+    if (event.target.closest('.belt-panel')) {
+      hideCaseCursor();
+      return;
+    }
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    updateCaseCursor();
+  });
+  var position = 0;
+  var targetPosition = 0;
+  var grab = null;
+  var frameRequest = null;
+  var lastFrameTime = 0;
+  var activeCase = -1;
+  var caseSelect = document.getElementById('story-case');
+  CASES.forEach(function (item, index) {
+    var option = document.createElement('option');
+    option.value = index;
+    option.textContent = String(index + 1).padStart(2, '0') + ' — ' + item.name;
+    caseSelect.appendChild(option);
+  });
+  function clamp(value, low, high) { return Math.max(low, Math.min(high, value)); }
+  function setPosition(value, immediate) {
+    targetPosition = value;
+    if (immediate || reduce) {
+      position = targetPosition;
+      paint();
+    } else if (frameRequest === null) {
+      lastFrameTime = performance.now();
+      frameRequest = requestAnimationFrame(frame);
+    }
+  }
+  function paint() {
+    var width = counter.clientWidth || innerWidth;
+    var distance = position * width * .3;
+    if (stripWidth) {
+      var offset = ((distance % stripWidth) + stripWidth) % stripWidth;
+      [strip.firstElementChild, duplicate].forEach(function (image, index) {
+        image.style.transform = 'translate3d(' + (offset - index * stripWidth) + 'px,0,0) scale(' + stripScale + ')';
+      });
+    }
+    rubber.style.setProperty('--belt-offset', distance.toFixed(2) + 'px');
+    updateCaseCursor();
+  }
+  function sizePictures() { paint(); }
+  function layout() { paint(); }
+  function applyBelt() {
+    var n = Number(beltHeight.value);
+    counter.style.height = Math.max(1, Math.round(stage.clientHeight * n / 100)) + 'px';
+    beltHeightVal.textContent = n + '%';
+    updateStripProjection();
+    paint();
+  }
+  function applyTilt() {
+    var deg = Number(beltTilt.value);
+    root.style.setProperty('--tilt', deg + 'deg');
+    root.style.setProperty('--tilt-scale', (1 + Math.abs(deg) * (.16 / 13)).toFixed(3));
+    beltTiltVal.textContent = deg + '°';
+    updateStripProjection();
+    paint();
+  }
+  caseSelect.addEventListener('change', function () {
+    setPosition(scenes[Number(caseSelect.value)].start + .65, true);
+  });
+  window.addEventListener('wheel', function (e) {
+    if (e.target.closest && e.target.closest('.belt-panel')) return;
+    if (e.ctrlKey) return;
+    e.preventDefault();
+    var delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    var unit = e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? counter.clientWidth : 1;
+    setPosition(targetPosition + delta * unit / Math.max(500, counter.clientWidth * .7));
+  }, {passive: false});
+  counter.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0 || e.target.closest('a, button, input, select')) return;
+    counter.setPointerCapture(e.pointerId);
+    grab = {id: e.pointerId, x: e.clientX};
+    counter.classList.add('is-grab');
+    updateCaseCursor();
+  });
+  counter.addEventListener('pointermove', function (e) {
+    if (!grab || grab.id !== e.pointerId) return;
+    var deltaX = e.clientX - grab.x;
+    grab.x = e.clientX;
+    setPosition(targetPosition + deltaX / Math.max(350, counter.clientWidth * .7), true);
+  });
+  function endGrab() {
+    grab = null;
+    counter.classList.remove('is-grab');
+    updateCaseCursor();
+  }
+  counter.addEventListener('pointerup', endGrab);
+  counter.addEventListener('pointercancel', endGrab);
+  window.addEventListener('keydown', function (e) {
+    if (e.target.closest('input, select, textarea, button') || e.metaKey || e.ctrlKey || e.altKey) return;
+    var step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? .55 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -.55 : 0;
+    if (step) { e.preventDefault(); setPosition(targetPosition + step); }
+    if (e.key === 'Home') { e.preventDefault(); setPosition(0); }
+    if (e.key === 'End') { e.preventDefault(); setPosition(total - .3); }
+  });
+  function frame(now) {
+    var elapsed = Math.min(.05, Math.max(0, (now - lastFrameTime) / 1000));
+    lastFrameTime = now;
+    position += (targetPosition - position) * (1 - Math.exp(-12 * elapsed));
+    if (Math.abs(targetPosition - position) < .0001) {
+      position = targetPosition;
+      frameRequest = null;
+    } else {
+      frameRequest = requestAnimationFrame(frame);
+    }
+    paint();
+  }
+  window.addEventListener('resize', applyBelt);
+  applyBelt();
+
+  var panel = document.getElementById('belt-panel');
+  var depth = document.getElementById('belt-depth');
+  function applyDepth() {
+    counter.classList.toggle('has-depth', depth.checked);
+  }
+  depth.addEventListener('change', applyDepth);
+  applyDepth();
+  panel.querySelectorAll('input[name="belt-material"]').forEach(function (input) {
+    input.addEventListener('change', function () {
+      if (input.checked) rubber.dataset.material = input.value;
+    });
+  });
+  var perspective = document.getElementById('belt-perspective');
+  panel.querySelector('.copy-json').addEventListener('click', async function () {
+    var root = document.documentElement;
+    var json = JSON.stringify({
+      version: 1,
+      page: 'belt',
+      theme: root.dataset.theme || '0',
+      background: getComputedStyle(rubber).backgroundColor,
+      letteringColor: getComputedStyle(root).getPropertyValue('--blue').trim(),
+      material: rubber.dataset.material || 'original',
+      depth: depth.checked,
+      perspective: perspective.checked,
+      tiltDegrees: Number(beltTilt.value),
+      heightPercent: Number(beltHeight.value),
+      caseIndex: activeCase + 1,
+      storyPosition: Number(position.toFixed(3))
+    }, null, 2);
+    var status = document.getElementById('copy-status');
+    var fallback = panel.querySelector('.json-fallback');
+    fallback.value = json;
+    try {
+      await navigator.clipboard.writeText(json);
+      fallback.hidden = true;
+      status.textContent = 'Скопировано — вставь в чат.';
+    } catch (error) {
+      fallback.hidden = false;
+      fallback.focus();
+      fallback.select();
+      status.textContent = 'Нажми ⌘C / Ctrl+C и вставь в чат.';
+    }
+  });
+  function applyPerspective() {
+    counter.classList.toggle('is-flat', !perspective.checked);
+    updateStripProjection();
+    paint();
+  }
+  perspective.addEventListener('change', applyPerspective);
+  beltHeight.addEventListener('input', applyBelt);
+  beltTilt.addEventListener('input', applyTilt);
+  applyTilt();
+  panel.querySelector('.close').addEventListener('click', function () {
+    panel.hidden = true;
+  });
+  window.addEventListener('keydown', function (e) {
+    if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.code === 'Escape') {
+      panel.hidden = true;
+      return;
+    }
+    var tag = (e.target && e.target.tagName) || '';
+    var type = ((e.target && e.target.type) || '').toLowerCase();
+    if (tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (tag === 'INPUT' && type !== 'checkbox' && type !== 'radio') return;
+    if (e.code !== 'KeyG') return;
+    e.preventDefault();
+    panel.hidden = !panel.hidden;
+  });
+})();
+</script>
+</body>
+</html>
